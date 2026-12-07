@@ -56,6 +56,8 @@
     <Reference Include="System.Runtime.CompilerServices.Unsafe, Version=4.0.4.1, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
       <HintPath>..\packages\System.Runtime.CompilerServices.Unsafe.4.5.3\lib\net461\System.Runtime.CompilerServices.Unsafe.dll</HintPath>
     </Reference>
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.Security" />
     <Reference Include="System.Threading.Tasks.Extensions, Version=4.2.0.1, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
       <HintPath>..\packages\System.Threading.Tasks.Extensions.4.5.4\lib\net461\System.Threading.Tasks.Extensions.dll</HintPath>
     </Reference>
@@ -76,8 +78,72 @@
     <Compile Include="AppForms\LoginForm.Designer.cs">
       <DependentUpon>LoginForm.cs</DependentUpon>
     </Compile>
+    <Compile Include="AppForms\MainForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="AppForms\MainForm.Designer.cs">
+      <DependentUpon>MainForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="AppForms\OrderForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="AppForms\OrderForm.Designer.cs">
+      <DependentUpon>OrderForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="AppForms\OrderListForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="AppForms\OrderListForm.Designer.cs">
+      <DependentUpon>OrderListForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Categories.cs" />
+    <Compile Include="Models\MarvelBootsDB.cs" />
+    <Compile Include="Models\OrderItems.cs" />
+    <Compile Include="Models\Orders.cs" />
+    <Compile Include="Models\Productions.cs" />
+    <Compile Include="Models\ProductNames.cs" />
+    <Compile Include="Models\Products.cs" />
+    <Compile Include="Models\ProductSizes.cs" />
+    <Compile Include="Models\Roles.cs" />
+    <Compile Include="Models\Subcategories.cs" />
+    <Compile Include="Models\Users.cs" />
+    <Compile Include="MyUC\OrderControl.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="MyUC\OrderControl.Designer.cs">
+      <DependentUpon>OrderControl.cs</DependentUpon>
+    </Compile>
+    <Compile Include="MyUC\ProductControl.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="MyUC\ProductControl.Designer.cs">
+      <DependentUpon>ProductControl.cs</DependentUpon>
+    </Compile>
+    <Compile Include="pogorelov_marvelbootsDataSet.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>pogorelov_marvelbootsDataSet.xsd</DependentUpon>
+    </Compile>
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <EmbeddedResource Include="AppForms\LoginForm.resx">
+      <DependentUpon>LoginForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="AppForms\MainForm.resx">
+      <DependentUpon>MainForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="AppForms\OrderForm.resx">
+      <DependentUpon>OrderForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="AppForms\OrderListForm.resx">
+      <DependentUpon>OrderListForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="MyUC\OrderControl.resx">
+      <DependentUpon>OrderControl.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="MyUC\ProductControl.resx">
+      <DependentUpon>ProductControl.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
@@ -88,7 +154,20 @@
       <DependentUpon>Resources.resx</DependentUpon>
       <DesignTime>True</DesignTime>
     </Compile>
+    <None Include="Docs\Прил_1_ОЗ_КИМ_09.02.07-2-2027.docx" />
+    <None Include="Docs\Прил_3_ОЗ_КИМ_09.02.07-2-2027.docx" />
     <None Include="packages.config" />
+    <None Include="pogorelov_marvelbootsDataSet.xsc">
+      <DependentUpon>pogorelov_marvelbootsDataSet.xsd</DependentUpon>
+    </None>
+    <None Include="pogorelov_marvelbootsDataSet.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>pogorelov_marvelbootsDataSet.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="pogorelov_marvelbootsDataSet.xss">
+      <DependentUpon>pogorelov_marvelbootsDataSet.xsd</DependentUpon>
+    </None>
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>
@@ -106,11 +185,48 @@
     <Analyzer Include="..\packages\MSTest.Analyzers.4.0.1\analyzers\dotnet\cs\MSTest.Analyzers.CodeFixes.dll" />
     <Analyzer Include="..\packages\MSTest.Analyzers.4.0.1\analyzers\dotnet\cs\MSTest.Analyzers.dll" />
   </ItemGroup>
+  <ItemGroup />
   <ItemGroup>
-    <Folder Include="doc\" />
-  </ItemGroup>
-  <ItemGroup>
+    <Content Include="Docs\marvelbootsscript.sql" />
+    <Content Include="images\IMG_KB_164811.png" />
+    <Content Include="images\IMG_KB_164816.png" />
+    <Content Include="images\IMG_KB_185501.png" />
+    <Content Include="images\IMG_KSd_185508.png" />
+    <Content Include="images\IMG_KSd_195207.png" />
+    <Content Include="images\IMG_KSho_185512.png" />
+    <Content Include="images\IMG_KS_195213.png" />
+    <Content Include="images\IMG_KS_195217.png" />
+    <Content Include="images\IMG_KS_195222.png" />
+    <Content Include="images\IMG_MB_174349.png" />
+    <Content Include="images\IMG_MB_191200.png" />
+    <Content Include="images\IMG_MB_191205.png" />
+    <Content Include="images\IMG_MSho_190514.png" />
+    <Content Include="images\IMG_MSho_190518.png" />
+    <Content Include="images\IMG_MSho_191612.png" />
+    <Content Include="images\IMG_MS_185531.png" />
+    <Content Include="images\IMG_MS_185532.png" />
+    <Content Include="images\IMG_MS_185533.png" />
+    <Content Include="images\IMG_WB_170859.png" />
+    <Content Include="images\IMG_WB_170905.png" />
+    <Content Include="images\IMG_WB_170906.png" />
+    <Content Include="images\IMG_WSd_174332.png" />
+    <Content Include="images\IMG_WSd_185156.png" />
+    <Content Include="images\IMG_WSd_185551.png" />
+    <Content Include="images\IMG_WSho_174409.png" />
+    <Content Include="images\IMG_WSho_185202.png" />
+    <Content Include="images\IMG_WSho_185545.png" />
+    <Content Include="images\IMG_WS_174110.png" />
+    <Content Include="images\IMG_WS_185528.png" />
+    <Content Include="images\IMG_WS_185535.png" />
+    <Content Include="images\IMG_WS_185538.png" />
     <Content Include="logo.ico" />
+    <Content Include="Resources\cancel.png" />
+    <Content Include="Resources\cart.png" />
+    <Content Include="Resources\confirm.png" />
+    <Content Include="Resources\logo.ico" />
+    <Content Include="Resources\pencil.png" />
+    <Content Include="Resources\picture.png" />
+    <None Include="Resources\Чудо Обувь.png" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <Import Project="..\packages\MSTest.TestFramework.4.0.1\build\net462\MSTest.TestFramework.targets" Condition="Exists('..\packages\MSTest.TestFramework.4.0.1\build\net462\MSTest.TestFramework.targets')" />
